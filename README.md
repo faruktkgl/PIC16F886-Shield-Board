@@ -50,6 +50,20 @@ The complete editable Proteus project is available in the hardware directory.
 
 [Proteus Project File](hardware/PIC16F886.pdsprj)
 
+### PCB Design — Proteus ARES
+
+![Proteus ARES PCB Layout](hardware/PCB_Layout_ARES.png)
+
+The PCB was designed using a single copper layer.
+
+Component placement and copper routing were developed
+with manual PCB manufacturing and soldering requirements
+in mind.
+
+Custom PCB connection pads were implemented in Proteus
+ARES to provide an external MCLR reset button connection
+without requiring a conventional push-button footprint.(The distance between the two pads is 6.5 mm.)
+
 ### PCB Layout
 
 The PCB was designed using a single copper layer, making it suitable for manual PCB manufacturing.
