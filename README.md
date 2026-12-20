@@ -66,7 +66,7 @@ without requiring a conventional push-button footprint.(The distance between the
 
 ### PCB Layout
 
-The PCB was designed using a single copper layer, making it suitable for manual PCB manufacturing.
+The PCB was designed using a single copper layer, making it suitable for manual PCB manufacturing. (Make sure to print it as a mirror image)
 
 [PCB Layout PDF](hardware/PCB_Layout.pdf)
 
