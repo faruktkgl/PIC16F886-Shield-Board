@@ -21,33 +21,6 @@ The main objective is to provide a compact and accessible hardware platform for 
 
 The board was physically manufactured, assembled and successfully tested using a PICkit 3 programmer and GPIO test firmware.
 
-## Technical Specifications
-
-| Parameter | Specification |
-|---|---|
-| Microcontroller | PIC16F886-I/SO |
-| Architecture | 8-bit PIC |
-| Package | SOIC-28 |
-| Operating Voltage | 5 V DC |
-| Clock Frequency | 20 MHz |
-| Oscillator Mode | HS |
-| Flash Program Memory | 8K × 14-bit words |
-| SRAM | 368 bytes |
-| EEPROM | 256 bytes |
-| ADC Resolution | 10-bit |
-| GPIO Ports | PORTA, PORTB, PORTC |
-| Tested GPIO Outputs | 22 |
-| PCB Type | Single-layer |
-| Passive Components | Through-hole (THT) |
-| Programming Interface | ICSP |
-| ICSP Connector | 1×6 Dupont Connector |
-| Programmer | PICkit 3 |
-| Programming Software | PICkit 3 Standalone v3.11 |
-| C Compiler Target | CCS C Compiler (PCM) |
-| PCB Design Software | Proteus ISIS & ARES |
-| Manufacturing Method | Toner transfer and chemical etching |
-| Hardware Status | Successfully Tested |
-
 ## Hardware Features
 
 - PIC16F886-I/SO microcontroller.
@@ -164,8 +137,6 @@ The PIC16F886 provides multiple digital and analog peripherals suitable for embe
 
 RA6 and RA7 are reserved for the external crystal oscillator in this configuration.
 
-RE3 is configured as the MCLR reset and programming input.
-
 ## ICSP Programming Interface
 
 A 1×6 Dupont connector is used for the In-Circuit Serial Programming (ICSP) interface.
@@ -191,21 +162,12 @@ The connector orientation and actual PCB connections must be verified before con
 
 The microcontroller was programmed using PICkit 3 Standalone Programmer v3.11.
 
-### Required Equipment
-
-- PICkit 3 programmer
-- USB cable
-- ICSP connection cable
-- PIC16F886 Shield Board
-- PICkit 3 Standalone v3.11
-- GPIO test HEX file
-
 ### Programming Procedure
 
 1. Connect PICkit 3 to the computer.
 2. Connect the programmer to the board through the ICSP interface.
 3. Open PICkit 3 Standalone Programmer v3.11.
-4. Select the PIC16F886 microcontroller.
+4. Select the PIC16F886 microcontroller. (Device Family -> Midrange -> Standard)
 5. Verify the target power supply configuration.
 6. Import the GPIO test HEX file.
 7. Write the firmware to the microcontroller.
@@ -219,14 +181,6 @@ The microcontroller was programmed using PICkit 3 Standalone Programmer v3.11.
 **Power Supply Note:** Use a suitable 5 V target supply. Avoid simultaneously powering the target from an external supply and the programmer unless the power configuration explicitly supports it.
 
 ## Test Firmware
-
-The firmware directory contains a CCS C-compatible GPIO test source file and the original hardware-tested HEX file.
-
-| File | Description |
-|---|---|
-| GPIO_Test.c | Reconstructed CCS C-compatible source code |
-| GPIO_Test.hex | Original hardware-tested firmware |
-
 [View C Source Code](firmware/GPIO_Test.c)
 
 [Download HEX File](firmware/GPIO_Test.hex)
@@ -245,34 +199,9 @@ The GPIO test firmware periodically switches the available GPIO outputs between 
 
 This allows the GPIO connections and PCB traces to be checked using an external LED circuit with a suitable current-limiting resistor.
 
-### Firmware Verification Note
-
-The provided HEX file was successfully programmed and tested on the physical PIC16F886 board.
-
-The CCS C source file was reconstructed to reproduce the intended GPIO test behavior. It has not yet been independently compiled or verified against the original HEX file.
-
-## Functional Testing
-
-The manufactured PCB was programmed and tested under real hardware conditions.
-
-| Test | Result |
-|---|---|
-| Power Supply Operation | PASS |
-| Microcontroller Programming | PASS |
-| Firmware Execution | PASS |
-| External Oscillator Operation | PASS |
-| PORTA GPIO Test | PASS |
-| PORTB GPIO Test | PASS |
-| PORTC GPIO Test | PASS |
-| Overall GPIO Functionality | PASS |
-
-All 22 GPIO outputs included in the test configuration were successfully tested.
-
-### Hardware Test 1
+### GPIO Test (PIN_B1)
 
 ![Hardware Test 1](images/Board_Test1.jpeg)
-
-### Hardware Test 2
 
 ![Hardware Test 2](images/Board_Test2.jpeg)
 
